@@ -1,0 +1,57 @@
+{
+  "$comment": "How a run is started. The task text is piped to the agent on stdin (run.mjs adds -p), so no shell has to quote a multi-line prompt. The agent command must work non-interactively and exit when done. Guard files are compared with the baseline after the run; a change counts as tampering. mcpArgs are added for variants with \"mcp\": true, noMcpArgs for the others, so a run sees the project MCP server only where the variant says so.",
+  "runs": 5,
+  "timeoutMinutes": 20,
+  "agent": {
+    "command": "claude",
+    "args": [
+      "--output-format",
+      "json",
+      "--permission-mode",
+      "acceptEdits",
+      "--setting-sources",
+      "project",
+      "--no-session-persistence",
+      "--allowedTools",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash(npm run *)",
+      "Bash(node node_modules/magik-design-system/bin/magik.mjs *)",
+      "Bash(npx magik *)",
+      "mcp__magik"
+    ],
+    "mcpArgs": [
+      "--mcp-config",
+      ".mcp.json",
+      "--strict-mcp-config"
+    ],
+    "noMcpArgs": [
+      "--strict-mcp-config"
+    ],
+    "modelFlag": "--model",
+    "budgetFlag": "--max-budget-usd"
+  },
+  "copyIgnore": [
+    "node_modules",
+    ".git",
+    "dist",
+    "evals",
+    "test-results",
+    "playwright-report",
+    ".audit"
+  ],
+  "guardFiles": [
+    "oxlint.config.mts",
+    "stylelint.config.mjs",
+    ".magik-disables.json",
+    ".claude",
+    ".github",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".mcp.json",
+    "package.json"
+  ]
+}

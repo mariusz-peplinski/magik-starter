@@ -1,0 +1,33 @@
+{
+  "name": "magik-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Starter for an app built with the Magik design system, set up for AI coding agents: instructions, MCP, lint rules, visual audit and CI checks.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint && stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --allow-empty-input && node node_modules/magik-design-system/lint/scan-disables.mjs",
+    "lint:fix": "oxlint --fix && stylelint \"**/*.{css,scss}\" --ignore-path .gitignore --allow-empty-input --fix",
+    "check": "npm run lint && magik init --check --all && magik doctor"
+  },
+  "dependencies": {
+    "magik-design-system": "git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "oxlint": "1.97.0",
+    "stylelint": "18.2.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

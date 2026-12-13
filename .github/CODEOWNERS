@@ -1,0 +1,13 @@
+# Written by `magik init --ci` (magik-design-system 0.5.0); yours now.
+# The guard files of the Magik checks: a change to any of them needs a review by a human owner,
+# so an agent cannot loosen the rules it is checked against and approve that itself.
+# Replace @your-org/design-system-owners with a real GitHub user or team.
+/oxlint.config.mts           @your-org/design-system-owners
+/stylelint.config.mjs        @your-org/design-system-owners
+/.magik-disables.json        @your-org/design-system-owners
+/magik-audit-baseline.json   @your-org/design-system-owners
+/.github/                    @your-org/design-system-owners
+/.claude/                    @your-org/design-system-owners
+/.mcp.json                   @your-org/design-system-owners
+/AGENTS.md                   @your-org/design-system-owners
+/CLAUDE.md                   @your-org/design-system-owners

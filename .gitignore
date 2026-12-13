@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.audit/
+*.log
+
+evals/results/
+
+# output of `magik audit --screenshots`
+magik-audit-screens/

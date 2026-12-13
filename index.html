@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" class="mg">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Magik starter</title>
+    <!-- Theme before the first paint (docs/install.md of magik-design-system). -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('magik.theme'), w = localStorage.getItem('magik.temp');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (w === 'warm') document.documentElement.setAttribute('data-mg-temp', 'warm');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

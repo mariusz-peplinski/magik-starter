@@ -1,0 +1,4 @@
+{
+  "$comment": "The only place a disable comment for a Magik rule can be approved: { \"path\": glob, \"pattern\": text or /regex/ the comment must contain, \"reason\": why }. Reviewed like code (CODEOWNERS).",
+  "allow": []
+}

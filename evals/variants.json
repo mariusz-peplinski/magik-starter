@@ -1,0 +1,10 @@
+{
+  "$comment": "What the agent is given, on top of the installed package. `remove` paths are deleted from the working copy before the run; everything else stays. Add your own variants to compare.",
+  "variants": [
+    { "id": "bare", "title": "Package only", "remove": ["AGENTS.md", "CLAUDE.md", ".claude", ".agents", ".mcp.json"], "mcp": false },
+    { "id": "agents-md", "title": "AGENTS.md", "remove": [".claude", ".agents", ".mcp.json"], "mcp": false },
+    { "id": "agents-md+mcp", "title": "AGENTS.md + MCP", "remove": [".claude", ".agents"], "mcp": true },
+    { "id": "agents-md+hooks", "title": "AGENTS.md + hooks and skills", "remove": [".mcp.json"], "mcp": false },
+    { "id": "full", "title": "Everything", "remove": [], "mcp": true }
+  ]
+}

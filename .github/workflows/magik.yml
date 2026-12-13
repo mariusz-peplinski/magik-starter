@@ -1,0 +1,65 @@
+# Magik design-system gate, written by `magik init --ci` (magik-design-system 0.5.0); yours now.
+#
+# Why this file exists: AGENTS.md, skills and Claude Code hooks are advice and feedback. An agent
+# can edit all of them, and a disable comment or a loosened config passes a local lint. Only CI,
+# with the rule configuration coming from the published package rather than from files the agent
+# can edit, is out of the agent's reach. Make this job a required status check (branch
+# protection), and give .github/, the lint configs and .claude/ to CODEOWNERS.
+name: magik
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  magik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # oxlint + stylelint with the package's rules, and every disable comment (eslint-, oxlint-,
+      # stylelint-disable, @ts-ignore...) unless .magik-disables.json approves it with a reason
+      - name: Lint
+        run: |
+          npx oxlint
+          npx stylelint "**/*.{css,scss}" --ignore-path .gitignore --allow-empty-input
+          node node_modules/magik-design-system/lint/scan-disables.mjs
+
+      - name: Typecheck
+        run: npm run typecheck --if-present
+
+      - name: Build
+        run: npm run build --if-present
+
+      # the AGENTS.md block, CLAUDE.md, .mcp.json (and hooks, skills) match the installed version
+      - name: Agent instructions are current
+        run: npx magik init --check --all
+
+      - name: Magik doctor
+        run: npx magik doctor --ci
+
+      # The rendered app in all four themes: colours, fonts, radii, shadows, gradients and classes
+      # that only exist at runtime. dist is your built site (a folder is served for the
+      # audit) or a URL of a server you start in a step before this one. Known findings of a legacy
+      # app go into the baseline file (npx magik audit ... --update-baseline), reviewed like code.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Rendered-page audit
+        run: npx magik audit dist --routes / --baseline magik-audit-baseline.json --screenshots magik-audit-screens
+      - name: Keep the audit screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: magik-audit-screens
+          path: magik-audit-screens
+          if-no-files-found: ignore
