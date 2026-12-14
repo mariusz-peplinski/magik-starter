@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Managed by `magik init` (magik-design-system 0.5.0). The next `magik init` overwrites local edits;
+// Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits;
 // delete this header line to keep your own version (init then leaves the file alone).
 //
 // Claude Code Stop hook: before the agent ends a turn in which it edited lintable files, run the
@@ -52,7 +52,10 @@ export function main() {
     else for (const f of r.findings) findings.push(label ? `${f}  (${label})` : f);
   };
   const doctor = doctorBin(project);
-  if (doctor) add('', runDoctor(project, doctor, [], { timeout: TIMEOUT_MS }));
+  // without the `agents` check: whether AGENTS.md has the current Magik block is the project's
+  // set-up, not something this turn's edits did, and its fix (`magik init`) rewrites managed files.
+  // `magik init --check` and `magik doctor --ci` report it where a person decides.
+  if (doctor) add('', runDoctor(project, doctor, ['--skip', 'agents'], { timeout: TIMEOUT_MS }));
   else {
     add('oxlint', runLinter(project, 'oxlint', [], { timeout: TIMEOUT_MS }));
     add('stylelint', runLinter(project, 'stylelint', ['**/*.{css,scss}'], { timeout: TIMEOUT_MS }));

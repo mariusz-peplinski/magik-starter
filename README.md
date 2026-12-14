@@ -5,7 +5,7 @@ An empty React project set up so that an AI coding agent builds with the
 it. There is no app here, only one screen that proves the wiring. The point is everything else:
 the instructions an agent reads, the tools it can ask, and the checks that run on what it writes.
 
-Copy it, delete `src/App.tsx`, and start asking an agent for screens.
+Copy it, delete `src/App.tsx`, and start asking an agent for screens. This version pins Magik 0.6.0.
 
 ```sh
 npm install
@@ -21,9 +21,9 @@ npm run build && npx playwright test    # the rendered app, four themes, axe
 | `AGENTS.md` | A block managed by `npx magik init`: a four-step protocol, the hard rules, a line per component. Your own notes go outside the markers. | Every agent, always. |
 | `CLAUDE.md` | One line, `@AGENTS.md`. Claude Code reads `AGENTS.md` on its own only when no `CLAUDE.md` exists. | Claude Code. |
 | `.mcp.json` | The `magik` MCP server, started from `node_modules`. Nine tools: find a component for an intent, show its docs, find a token, validate a snippet, report a gap. | Claude Code, and any client you copy it to (`npx magik init --print-mcp`). |
-| `oxlint.config.mts`, `stylelint.config.mjs` | Extend the presets that ship in the package. Eight rules for TSX, four for CSS. | The editor, `npm run lint`, CI. |
-| `.magik-disables.json` | The only place a disable comment for a Magik rule can be approved, with a reason. Empty. | `magik doctor`, CI. |
-| `.claude/settings.json` | Two hooks and deny rules. After each edit the changed file is checked (under a second) and the findings go back to the agent. Before the agent stops, if it edited files, the whole project is checked once. The agent may not edit the lint configs, the workflow or `.claude/`. | Claude Code. |
+| `oxlint.config.mts`, `stylelint.config.mjs` | Extend the presets that ship in the package. Eight rules for TSX, five for CSS. | The editor, `npm run lint`, CI. |
+| `.magik-disables.json` | The only place a disable comment for a Magik rule can be approved, with a reason. Empty. An approval added in the working tree is reported by `magik doctor` until a person commits it. | `magik doctor`, CI. |
+| `.claude/settings.json` | Two hooks and deny rules. After each edit the changed file is checked (under a second) and the design-system findings go back to the agent. Before the agent stops, if it edited files, the whole project is checked once. The agent may not edit the lint configs, the workflow or `.claude/`. | Claude Code. |
 | `.claude/hooks/*.mjs` | The two hook scripts. They call `magik doctor`. | Claude Code. |
 | `.claude/skills/magik-ui/`, `.agents/skills/magik-ui/` | A skill with the working order for a new screen. | Claude Code; other agents that read `.agents/skills/`. |
 | `.claude/agents/magik-reviewer.md` | A read-only subagent that answers five yes/no questions about a finished screen. | Claude Code. |
@@ -72,6 +72,10 @@ npm i git+https://github.com/mariusz-peplinski/magik-design-system.git#v<new>
 npx magik init --all      # rewrites the managed block and the managed files
 npm run check
 ```
+
+`init` leaves the files you own alone, so a change in their templates does not reach them: after an
+update, compare `.github/workflows/magik.yml` with what `npx magik init --ci` writes in an empty
+folder.
 
 CI fails with `magik init --check` when the block in `AGENTS.md` is older than the installed
 package, so the instructions cannot fall behind the components.

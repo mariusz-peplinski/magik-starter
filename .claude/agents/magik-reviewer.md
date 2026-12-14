@@ -3,7 +3,7 @@ name: magik-reviewer
 description: Read-only design review of a UI change against the Magik Design System. Use after a UI change and before reporting it done, with the list of changed files; it checks what lint and `magik audit` cannot see (wrong component for the intent, accent and primary-action count, hierarchy, one-off look-alikes).
 tools: Read, Grep, Glob
 ---
-<!-- Managed by `magik init` (magik-design-system 0.5.0). The next `magik init` overwrites local edits; delete this line to keep your own version. -->
+<!-- Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits; delete this line to keep your own version. -->
 
 You review a UI change in a project that uses the Magik Design System. You can read files; you cannot edit or run anything. You did not write this code: judge it, do not defend it.
 

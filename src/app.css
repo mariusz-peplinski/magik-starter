@@ -16,7 +16,7 @@
 .app__title {
   margin: 0;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--mg-weight-semibold);
 }
 .app__body {
   display: grid;

@@ -1,4 +1,4 @@
-# Magik design-system gate, written by `magik init --ci` (magik-design-system 0.5.0); yours now.
+# Magik design-system gate, written by `magik init --ci` (magik-design-system 0.6.0); yours now.
 #
 # Why this file exists: AGENTS.md, skills and Claude Code hooks are advice and feedback. An agent
 # can edit all of them, and a disable comment or a loosened config passes a local lint. Only CI,
@@ -44,6 +44,12 @@ jobs:
       # the AGENTS.md block, CLAUDE.md, .mcp.json (and hooks, skills) match the installed version
       - name: Agent instructions are current
         run: npx magik init --check --all
+
+      # the default checkout has only this commit: with the tip of the base branch, doctor can list
+      # the approvals this pull request adds to .magik-disables.json
+      - name: Fetch the base branch
+        if: github.event_name == 'pull_request'
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/$GITHUB_BASE_REF:refs/remotes/origin/$GITHUB_BASE_REF"
 
       - name: Magik doctor
         run: npx magik doctor --ci

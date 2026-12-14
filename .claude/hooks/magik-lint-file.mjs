@@ -1,10 +1,12 @@
 #!/usr/bin/env node
-// Managed by `magik init` (magik-design-system 0.5.0). The next `magik init` overwrites local edits;
+// Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits;
 // delete this header line to keep your own version (init then leaves the file alone).
 //
 // Claude Code PostToolUse hook (matcher Edit|Write): checks the ONE file just edited and hands
-// the findings back to the model (exit 2 + stderr), so it fixes them in its next step instead of
-// at the end. It runs `magik doctor --file <file>` of the installed package; with a package that
+// the design-system findings back to the model (exit 2 + stderr), so it fixes them in its next
+// step instead of at the end. Findings of the project's other lint rules (an import not used yet,
+// a name not defined yet) are left out: between two edits they are noise, and `npm run lint` and
+// the Stop hook report them when the work is whole. It runs `magik doctor --file <file>` of the installed package; with a package that
 // has no doctor yet it runs the project's own oxlint (JS/TS) or stylelint (CSS) instead.
 //
 // Hooks are feedback, not a barrier. The agent can edit this file and .claude/settings.json; the
@@ -156,6 +158,28 @@ export function runDoctor(project, bin, args, { timeout = TIMEOUT_MS } = {}) {
   return { ok: false, findings: [], note: `magik doctor could not run (exit ${r.status}: ${(r.lines[0] ?? '').slice(0, 200)}); that check was skipped.` };
 }
 
+/** Rules that belong to the design system: its own, the three stock rules of its presets, its scanners. */
+export const DS_RULE = /^(?:magik\/|magik-ts\/|doctor\/|scan-disables\b|no-restricted-imports$|react\/forbid-component-props$|typescript\/ban-ts-comment$|@typescript-eslint\/ban-ts-comment$)/;
+const POSITIONAL = /^.+?:\d+:\d+:?\s+(\S+)/;
+
+/**
+ * Split output lines into the ones to hand back and a count of findings of other lint rules.
+ * A line is such a finding when it has a position and a rule id that is not the design system's
+ * (and no `magik/` id anywhere, for formats that put the rule last). Every other line is kept.
+ */
+export function designSystemFindings(lines) {
+  const kept = [];
+  let others = 0;
+  for (const line of lines) {
+    const m = POSITIONAL.exec(line);
+    if (m && !DS_RULE.test(m[1]) && !/\bmagik\/[\w-]+/.test(line) && !/\b(?:no-restricted-imports|forbid-component-props|ban-ts-comment|scan-disables)\b/.test(line)) others++;
+    else kept.push(line);
+  }
+  // only notes are left (no finding with a position): nothing for the model to fix now
+  if (others && !kept.some((l) => POSITIONAL.test(l))) return { findings: [], others };
+  return { findings: kept, others };
+}
+
 /** At most `max` findings, then a count of the rest. */
 export function cap(findings, max = MAX_FINDINGS) {
   return findings.length <= max ? findings : [...findings.slice(0, max), `... and ${findings.length - max} more`];
@@ -209,9 +233,15 @@ export function main() {
   const tool = doctor ? 'magik doctor' : linter;
   const r = doctor ? runDoctor(project, doctor, ['--file', rel]) : runLinter(project, linter, [rel]);
   if (!r.ok) return noteOnce(payload, state, r.note);
-  if (!r.findings.length) return 0;
+  const { findings, others } = designSystemFindings(r.findings);
+  if (!findings.length) return 0;
   process.stderr.write(
-    [`Magik check (${tool}) of ${rel}: fix these now; do not disable the rule.`, ...cap(r.findings), ''].join('\n'),
+    [
+      `Magik check (${tool}) of ${rel}: fix these now; do not disable the rule.`,
+      ...cap(findings),
+      ...(others ? [`(${others} finding${others === 1 ? '' : 's'} of other lint rules in this file not shown: \`npm run lint\`)`] : []),
+      '',
+    ].join('\n'),
   );
   return 2;
 }
