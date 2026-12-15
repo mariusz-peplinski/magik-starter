@@ -5,6 +5,10 @@ An empty React project set up so that an AI coding agent builds with the
 it. Its one screen proves the wiring. The point is everything else: the instructions an agent
 reads, the tools it can ask, and the checks that run on what it writes.
 
+What each of these parts changes in what an agent builds was tested in an experiment with this
+project as the subject: [the article](https://cyrkumfleks.pl/en/articles/coding-agents-design-system/) ([po polsku](https://cyrkumfleks.pl/artykuly/agenci-ai-design-system/)),
+[the full report](https://cyrkumfleks.pl/en/reports/coding-agent-design-system/), [the session records](https://github.com/mariusz-peplinski/magik-agent-evals).
+
 Copy it, delete `src/App.tsx`, and start asking an agent for screens. This version pins Magik 0.6.1.
 
 ```sh
