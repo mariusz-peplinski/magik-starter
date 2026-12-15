@@ -1,6 +1,6 @@
 {
   "name": "magik-starter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Starter for an app built with the Magik design system, set up for AI coding agents: instructions, MCP, lint rules, visual audit and CI checks.",
@@ -14,7 +14,7 @@
     "check": "npm run lint && magik init --check --all && magik doctor"
   },
   "dependencies": {
-    "magik-design-system": "git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.0",
+    "magik-design-system": "git+https://github.com/mariusz-peplinski/magik-design-system.git#v0.6.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -1,4 +1,4 @@
-// Magik lint for JS/TS/JSX, written by `magik init --lint` (magik-design-system 0.6.0); yours now.
+// Magik lint for JS/TS/JSX, written by `magik init --lint` (magik-design-system 0.6.1); yours now.
 // The rules come from the installed package, so they follow its version and CI checks what the
 // package says, not a copy an agent can loosen. Add your own rules after the preset; do not
 // switch Magik rules off here (CODEOWNERS should cover this file).

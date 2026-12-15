@@ -1,6 +1,6 @@
 <!-- BEGIN:magik-design-system -->
 <!-- Managed by `npx magik init`, which rewrites this block (CI: `npx magik init --check`). Your notes go outside the markers. -->
-## Magik Design System 0.6.0
+## Magik Design System 0.6.1
 
 Your memory of Magik is wrong by default: it is not in your training data. Prefer retrieval-led reasoning over pre-training-led reasoning; the installed files named here are the truth.
 

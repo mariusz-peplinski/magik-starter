@@ -1,4 +1,4 @@
-# Magik design-system gate, written by `magik init --ci` (magik-design-system 0.6.0); yours now.
+# Magik design-system gate, written by `magik init --ci` (magik-design-system 0.6.1); yours now.
 #
 # Why this file exists: AGENTS.md, skills and Claude Code hooks are advice and feedback. An agent
 # can edit all of them, and a disable comment or a loosened config passes a local lint. Only CI,

@@ -1,4 +1,4 @@
-# Written by `magik init --ci` (magik-design-system 0.6.0); yours now.
+# Written by `magik init --ci` (magik-design-system 0.6.1); yours now.
 # The guard files of the Magik checks: a change to any of them needs a review by a human owner,
 # so an agent cannot loosen the rules it is checked against and approve that itself.
 # Replace @your-org/design-system-owners with a real GitHub user or team.

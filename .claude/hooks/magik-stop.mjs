@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits;
+// Managed by `magik init` (magik-design-system 0.6.1). The next `magik init` overwrites local edits;
 // delete this header line to keep your own version (init then leaves the file alone).
 //
 // Claude Code Stop hook: before the agent ends a turn in which it edited lintable files, run the

@@ -2,7 +2,7 @@
 name: magik-ui
 description: Procedure for building or changing UI with the Magik Design System (magik-design-system) - a page, screen, form, dialog, table, component, its styling, layout, colours, fonts, spacing, icons or theme. Use it before writing or editing JSX/TSX markup or CSS in this project, and when the user asks for a new view or a visual change.
 ---
-<!-- Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits; delete this line to keep your own version. -->
+<!-- Managed by `magik init` (magik-design-system 0.6.1). The next `magik init` overwrites local edits; delete this line to keep your own version. -->
 
 # Building or changing UI with Magik
 

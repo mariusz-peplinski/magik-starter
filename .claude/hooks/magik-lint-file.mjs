@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Managed by `magik init` (magik-design-system 0.6.0). The next `magik init` overwrites local edits;
+// Managed by `magik init` (magik-design-system 0.6.1). The next `magik init` overwrites local edits;
 // delete this header line to keep your own version (init then leaves the file alone).
 //
 // Claude Code PostToolUse hook (matcher Edit|Write): checks the ONE file just edited and hands

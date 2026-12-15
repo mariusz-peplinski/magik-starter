@@ -2,10 +2,10 @@
 
 An empty React project set up so that an AI coding agent builds with the
 [Magik Design System](https://github.com/mariusz-peplinski/magik-design-system) instead of around
-it. There is no app here, only one screen that proves the wiring. The point is everything else:
-the instructions an agent reads, the tools it can ask, and the checks that run on what it writes.
+it. Its one screen proves the wiring. The point is everything else: the instructions an agent
+reads, the tools it can ask, and the checks that run on what it writes.
 
-Copy it, delete `src/App.tsx`, and start asking an agent for screens. This version pins Magik 0.6.0.
+Copy it, delete `src/App.tsx`, and start asking an agent for screens. This version pins Magik 0.6.1.
 
 ```sh
 npm install
@@ -33,10 +33,9 @@ npm run build && npx playwright test    # the rendered app, four themes, axe
 | `tests/smoke.spec.ts` | The package works here: styles, behaviours, one copy of React, keyboard. | The same. |
 | `evals/` | Measures whether any of this changes what an agent produces. See [evals/README.md](evals/README.md). | You. |
 
-All of it except `tests/`, `evals/` and `.magik-disables.json` (written by hand, with an empty
-list) came from one command, and the same command keeps the managed parts current after an update
-of the package. Files it created once and you now own (the lint configs, the workflow,
-`CODEOWNERS`) it leaves alone:
+One command writes all of it except `tests/`, `evals/` and `.magik-disables.json`, and keeps the
+managed parts current after an update of the package. Files it created once and you now own (the
+lint configs, the workflow, `CODEOWNERS`) it leaves alone:
 
 ```sh
 npx magik init --all --write-scripts
